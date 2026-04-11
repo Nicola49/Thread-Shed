@@ -114,8 +114,8 @@ daily_transactions = daily_sales_replaced.split(",")
 
 daily_transactions_split = []
 
-for sabour in daily_transactions:
-  daily_transactions_split.append(sabour.split("@"))
+for data in daily_transactions:
+  daily_transactions_split.append(data.split("@"))
 
 #print(daily_transactions_split)
 
@@ -123,8 +123,8 @@ for sabour in daily_transactions:
 
 transactions_clean = []
 
-for sabour in daily_transactions_split:
-  transactions_clean.append([i.strip() for i in sabour])
+for data in daily_transactions_split:
+  transactions_clean.append([i.strip() for i in data])
 
 #print(transactions_clean)
 
@@ -134,10 +134,10 @@ customers = []
 sales = [] 
 thread_sold = [] 
 
-for sabour in transactions_clean:
-  customers.append(sabour[0])
-  sales.append(sabour[1])
-  thread_sold.append(sabour[2])
+for data in transactions_clean:
+  customers.append(data[0])
+  sales.append(data[1])
+  thread_sold.append(data[2])
 
 #print(customers)
 #print(sales)
@@ -147,8 +147,8 @@ for sabour in transactions_clean:
 
 total_sales = 0
 
-for sabour in sales:
-  total_sales += float(sabour.replace("$", " "))
+for data in sales:
+  total_sales += float(data.replace("$", " "))
 
 #print (total_sales)
 #print (thread_sold)
@@ -157,11 +157,11 @@ for sabour in sales:
 
 thread_sold_split = []
 
-for sabour in thread_sold:
-  if "&" in sabour:
-   thread_sold_split.extend(sabour.split("&"))
+for data in thread_sold:
+  if "&" in data:
+   thread_sold_split.extend(data.split("&"))
   else:
-   thread_sold_split.append(sabour)
+   thread_sold_split.append(data)
 
 #print(thread_sold_split)
 
@@ -169,12 +169,11 @@ for sabour in thread_sold:
 
 def color_count(color):
   numero = 0
-  for sabour in thread_sold_split:
-    if sabour == color:
+  for data in thread_sold_split:
+    if data == color:
       numero += 1
   return numero
 
-print (color_count('white'))
 
 colors = ['red', 'yellow', 'green', 'white', 'black', 'blue', 'purple']
 
